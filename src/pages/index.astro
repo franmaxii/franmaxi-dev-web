@@ -6,6 +6,10 @@ import { WHATSAPP_NUMBER, waLink } from '../lib/contact';
 import desobedienteImg from '../assets/portfolio/desobediente.webp';
 import plazaImg from '../assets/portfolio/plaza-787.webp';
 import atomycoImg from '../assets/portfolio/atomyco.webp';
+import tarotImg from '../assets/portfolio/tarot.webp';
+import streetFoodImg from '../assets/portfolio/street-food.webp';
+import chibiRollsImg from '../assets/portfolio/chibi-rolls.webp';
+import changasImg from '../assets/portfolio/changas.webp';
 
 const chips = ['Bot de WhatsApp', 'Agente de IA', 'Automatizar ventas', 'Sistema a medida'];
 const stack = ['Astro', 'n8n', 'Cloudflare', 'Docker', 'PocketBase'];
@@ -13,7 +17,7 @@ const tape = ['Código que escala', 'IA que resuelve', ...stack];
 
 const chatFeatures = ['Una página con tus textos y secciones', 'Botón de contacto por WhatsApp', 'Cambios por chat cuando los necesites'];
 
-const changasFeatures = ['Portfolio con diseño a partir de tu obra', 'Proyectos con créditos entre artistas', 'Videos desde YouTube'];
+const changasFeatures = ['Hasta 10 obras y 2 videos de YouTube', 'Un diseño a medida a partir de tu consigna', 'Gratis, en tunombre.changas.cv'];
 
 // Capturas tomadas de cada sitio en línea. Para actualizarlas, reemplazá los .webp de src/assets/portfolio.
 const portfolio = [
@@ -22,12 +26,49 @@ const portfolio = [
         kind: 'Sitio web oficial',
         status: 'En línea',
         live: true,
+        featured: true,
         url: 'https://desobediente.franmaxi.lol/',
         domain: 'desobediente.franmaxi.lol',
         image: desobedienteImg,
         alt: 'Portada del sitio de Desobediente 13, con una foto de Milena García y el logo de la banda en rojo',
         text: 'Sitio oficial de Milena García, pop rock de Buenos Aires. Reúne su música, los videoclips del EP, sus shows, su libro y un contador de corazones para el público.',
         tags: ['Astro', 'Cloudflare'],
+    },
+    {
+        name: 'Gitana Fernandez',
+        kind: 'Sitio de tarot',
+        status: 'En línea',
+        live: true,
+        url: 'https://chinafernandez.franmaxi.lol/',
+        domain: 'chinafernandez.franmaxi.lol',
+        image: tarotImg,
+        alt: 'Portada del sitio de tarot evolutivo de Gitana Fernandez, con su retrato rodeado de cartas',
+        text: 'Tarot evolutivo con barajas Marsella y Española. Un recorrido interactivo recomienda la consulta justa y la reserva se hace por WhatsApp.',
+        tags: ['Astro', 'Cloudflare Pages'],
+    },
+    {
+        name: 'Street Food',
+        kind: 'Menú con pedidos por WhatsApp',
+        status: 'En línea',
+        live: true,
+        url: 'https://streetfood.franmaxi.lol/',
+        domain: 'streetfood.franmaxi.lol',
+        image: streetFoodImg,
+        alt: 'Portada de Street Food, con el logo en grafiti verde y fotos de hamburguesas con cheddar',
+        text: 'Hamburguesería de Zona Oeste, Tucumán. Menú y promos con un carrito que arma el pedido y lo manda por WhatsApp.',
+        tags: ['Astro', 'Cloudflare Pages'],
+    },
+    {
+        name: 'Chibi Rolls',
+        kind: 'Menú con pedidos por WhatsApp',
+        status: 'En línea',
+        live: true,
+        url: 'https://chibi-rolls.franmaxi.lol/',
+        domain: 'chibi-rolls.franmaxi.lol',
+        image: chibiRollsImg,
+        alt: 'Portada de Chibi Rolls, con un conejito naranja de logo y una foto de rolls de canela glaseados',
+        text: 'Rolls de canela con estética kawaii. El menú tiene un carrito que arma el pedido y lo manda por WhatsApp.',
+        tags: ['Astro', 'Cloudflare Pages'],
     },
     {
         name: 'Plaza 787',
@@ -46,6 +87,8 @@ const portfolio = [
         kind: 'Plataforma de streaming',
         status: 'En desarrollo',
         live: false,
+        featured: true,
+        reverse: true,
         url: 'https://atomykofilms.franmaxi.lol/',
         domain: 'atomykofilms.franmaxi.lol',
         image: atomycoImg,
@@ -185,27 +228,28 @@ const examples = [
                     </div>
                 </article>
 
-                <article class="cut reveal grid grid-cols-[minmax(0,1fr)] gap-8 p-6 md:grid-cols-2 md:p-10 lg:col-span-12 [--edge:rgb(255_45_120/0.55)]">
+                <article class="cut reveal group grid grid-cols-[minmax(0,1fr)] gap-8 p-6 md:grid-cols-2 md:p-10 lg:col-span-12">
                     <div class="flex flex-col">
-                        <p class="tag w-fit text-hot"><span class="led" aria-hidden="true"></span> En construcción</p>
+                        <p class="tag w-fit text-volt"><span class="led" aria-hidden="true"></span> En línea</p>
                         <h3 class="display mt-6 text-[clamp(2.25rem,4.6vw,4rem)]">changas<span class="text-hot">.cv</span></h3>
-                        <p class="lead mt-4">La red de la escena artística y hippie. Contás qué hacés, subís tu obra y la IA diseña tu portfolio.</p>
+                        <p class="lead mt-4">Portfolios para artistas de la escena. Subís tu obra, contás cómo te imaginás tu sitio y en unos minutos está online.</p>
                         <ul class="mt-6 space-y-2 font-mono text-sm text-bone">
                             {changasFeatures.map((feature) => (
                                 <li><span class="mr-2 text-hot" aria-hidden="true">+</span>{feature}</li>
                             ))}
                         </ul>
-                        <a href={waLink('Hola FranMaxi, soy parte de la escena y quiero sumarme a changas.cv.')} target="_blank" rel="noopener noreferrer" class="btn btn-ghost mt-8 w-fit">Quiero sumarme <span aria-hidden="true">↗</span></a>
+                        <a href="https://changas.cv/" target="_blank" rel="noopener noreferrer" class="btn btn-primary mt-8 w-fit">Crear mi sitio <span aria-hidden="true">↗</span></a>
                     </div>
 
-                    <div class="self-center border border-line bg-void p-4 md:p-5" aria-hidden="true">
-                        <div class="ml-auto max-w-[85%] bg-panel-2 px-3 py-2.5 text-sm text-bone">Pinto murales y toco en una banda.</div>
-                        <div class="mt-3 max-w-[85%] border-l-2 border-hot px-3 py-1 text-sm text-mute">Pasame fotos de tus obras y el link de YouTube de tu último show.</div>
-                        <div class="mt-4 flex items-center justify-between gap-3 border border-hot/60 px-3 py-2.5">
-                            <span class="truncate font-mono text-sm text-bone">luna.changas.cv</span>
-                            <span class="hud shrink-0 text-hot! text-[0.62rem]!">Vista previa</span>
-                        </div>
-                    </div>
+                    <a href="https://changas.cv/" target="_blank" rel="noopener noreferrer" class="block self-center border border-line bg-void transition-colors hover:border-volt focus-visible:border-volt" aria-label="Abrir changas.cv en una pestaña nueva">
+                        <span class="flex items-center justify-between gap-3 border-b border-line px-3 py-2" aria-hidden="true">
+                            <span class="truncate font-mono text-[0.7rem] text-mute">changas.cv</span>
+                            <span class="flex shrink-0 gap-1.5"><i class="h-2 w-2 bg-line"></i><i class="h-2 w-2 bg-line"></i><i class="h-2 w-2 bg-volt"></i></span>
+                        </span>
+                        <span class="block aspect-[16/10] overflow-hidden">
+                            <Image src={changasImg} alt="Portada de changas.cv, con el título Tu obra merece una dirección propia y ejemplos de portfolios en distintos estilos" widths={[480, 800, 1200]} sizes="(min-width: 768px) 600px, 100vw" class="block h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
+                        </span>
+                    </a>
                 </article>
             </div>
         </section>
@@ -214,11 +258,11 @@ const examples = [
             <SectionHead index="02" label="Portfolio" title="Proyectos" lead="Sitios y plataformas que diseñamos y desarrollamos." />
 
             <div class="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-2">
-                {portfolio.map((project, index) => {
-                    const featured = index === 0;
+                {portfolio.map((project) => {
+                    const featured = Boolean(project.featured);
                     return (
-                        <article class:list={['cut reveal group grid grid-cols-[minmax(0,1fr)] grid-rows-[auto_1fr] gap-6 p-4 md:p-6', featured ? 'lg:col-span-2 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:grid-rows-1 lg:items-center lg:gap-10' : '', project.live ? '' : '[--edge:rgb(255_45_120/0.4)]']}>
-                            <a href={project.url} target="_blank" rel="noopener noreferrer" class="block border border-line bg-void transition-colors hover:border-volt focus-visible:border-volt" aria-label={`Abrir ${project.name} en una pestaña nueva`}>
+                        <article class:list={['cut reveal group grid grid-cols-[minmax(0,1fr)] grid-rows-[auto_1fr] gap-6 p-4 md:p-6', featured ? 'lg:col-span-2 lg:grid-rows-1 lg:items-center lg:gap-10' : '', featured && !project.reverse ? 'lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]' : '', featured && project.reverse ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)]' : '', project.live ? '' : '[--edge:rgb(255_45_120/0.4)]']}>
+                            <a href={project.url} target="_blank" rel="noopener noreferrer" class:list={['block border border-line bg-void transition-colors hover:border-volt focus-visible:border-volt', project.reverse ? 'lg:order-2' : '']} aria-label={`Abrir ${project.name} en una pestaña nueva`}>
                                 <span class="flex items-center justify-between gap-3 border-b border-line px-3 py-2" aria-hidden="true">
                                     <span class="truncate font-mono text-[0.7rem] text-mute">{project.domain}</span>
                                     <span class="flex shrink-0 gap-1.5"><i class="h-2 w-2 bg-line"></i><i class="h-2 w-2 bg-line"></i><i class:list={['h-2 w-2', project.live ? 'bg-volt' : 'bg-hot']}></i></span>
@@ -228,7 +272,7 @@ const examples = [
                                 </span>
                             </a>
 
-                            <div class:list={['flex flex-col', featured ? 'lg:pr-4' : 'px-2 pb-2']}>
+                            <div class:list={['flex flex-col', featured ? (project.reverse ? 'lg:pl-4' : 'lg:pr-4') : 'px-2 pb-2']}>
                                 <p class:list={['tag w-fit', project.live ? 'text-volt' : 'text-hot']}><span class="led" aria-hidden="true"></span> {project.status}</p>
                                 <h3 class:list={['display mt-5', featured ? 'text-[clamp(2rem,4vw,3.5rem)]' : 'text-[clamp(1.75rem,3vw,2.5rem)]']}>{project.name}</h3>
                                 <p class="hud mt-2">{project.kind}</p>

@@ -13,6 +13,7 @@
     "brand": "node brand/render.mjs"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
     "@tailwindcss/vite": "^4.2.2",
     "astro": "^6.0.8",
     "pocketbase": "^0.26.8",

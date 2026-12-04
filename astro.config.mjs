@@ -1,11 +1,16 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
 
+import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
   site: 'https://franmaxi.dev',
+  integrations: [
+    // Mapa del sitio para Google. /Portfolio solo redirige a la portada, y la muestra de Imperos es para un cliente y tiene noindex.
+    sitemap({ filter: (page) => !/\/(Portfolio|muestra-imperos)\/?$/.test(page) }),
+  ],
   fonts: [
     {
       provider: fontProviders.google(),

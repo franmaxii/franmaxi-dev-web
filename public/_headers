@@ -1,0 +1,7 @@
+# La copia en pages.dev no tiene que aparecer en Google: la dirección oficial es franmaxi.dev.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+# Los presupuestos se mandan por link a cada cliente, pero no se indexan.
+/presupuestos/*
+  X-Robots-Tag: noindex
